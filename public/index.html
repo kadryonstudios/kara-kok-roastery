@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARA &amp; KÖK — Nitelikli Kahve &amp; Botanik Harman Atölyesi</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #FAF7F2;
+      color: #1F1916;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8C4A27]/15 selection:text-[#5C2E14]">
+
+  <!-- Üst Menü -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-stone-200/80 bg-[#FAF7F2]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="#" class="flex items-center gap-3.5">
+        <img src="/logo.jpeg" alt="KARA & KÖK Logo" class="h-10 w-10 rounded-full border border-stone-300 object-cover shadow-sm" />
+        <div>
+          <span class="font-display block text-base font-bold tracking-tight text-[#1F1916]">KARA &amp; KÖK</span>
+          <span class="block text-[11px] font-medium tracking-[0.14em] text-stone-500 uppercase">Kahve &amp; Botanik</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-stone-600 lg:flex">
+        <a href="#koleksiyon" data-nav-link="koleksiyon" class="nav-link transition hover:text-[#8C4A27]">Seçki &amp; Harmanlar</a>
+        <a href="#rehber" data-nav-link="rehber" class="nav-link transition hover:text-[#8C4A27]">Demleme Rehberi</a>
+        <a href="#atolye" data-nav-link="atolye" class="nav-link transition hover:text-[#8C4A27]">Kavurma Felsefesi</a>
+        <a href="#galeri" data-nav-link="galeri" class="nav-link transition hover:text-[#8C4A27]">Atölyeden Kareler</a>
+        <a href="#teklif" data-nav-link="teklif" class="nav-link transition hover:text-[#8C4A27]">Kurumsal &amp; Toptan</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="cart-toggle" class="flex items-center gap-2.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#1F1916] shadow-sm transition hover:border-[#8C4A27]">
+          <span>Sepetim</span>
+          <span id="cart-count" class="tabular-nums flex h-5 w-5 items-center justify-center rounded-full bg-[#8C4A27] text-[11px] font-bold text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tam Ekran Hero Bölümü -->
+  <section class="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+    <img
+      src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=2000&q=85"
+      alt="Taze kavrulmuş nitelikli kahve çekirdekleri"
+      class="absolute inset-0 h-full w-full scale-105 object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1A130F]/85 via-[#1A130F]/65 to-[#1A130F]/40"></div>
+
+    <div class="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 md:grid-cols-12 md:items-center">
+      <div class="md:col-span-8 lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-[0.12em] text-amber-100 uppercase backdrop-blur-md">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+          <span>Küçük Parti Kavrum • Doğal Dağ Bitkileri</span>
+        </div>
+
+        <h1 class="mt-6 text-5xl font-bold leading-[1.08] text-[#FAF7F2] sm:text-6xl lg:text-7xl">
+          Toprağın özünden fincana uzanan zanaat.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-stone-200/90 sm:text-lg">
+          Yüksek rakımlı çiftliklerden seçilen nitelikli kahve çekirdeklerini ve doğal bitki hasatlarını haftalık küçük partiler halinde işliyoruz.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#koleksiyon" class="rounded-full bg-[#FAF7F2] px-7 py-3.5 text-sm font-semibold text-[#1F1916] shadow-lg transition hover:bg-amber-50">
+            Harmanları Keşfet
+          </a>
+          <a href="#rehber" class="rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20">
+            Demleme Rehberi
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 lg:col-span-5 md:flex md:justify-end">
+        <div class="w-full max-w-sm rounded-2xl border border-white/20 bg-[#FAF7F2]/95 p-6 text-[#1F1916] shadow-2xl backdrop-blur-md">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-3.5">
+            <span class="text-xs font-semibold tracking-[0.12em] text-stone-500 uppercase">Haftalık Kavrum Durumu</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span> Siparişe Açık
+            </span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl bg-stone-100/90 p-3">
+              <div id="stat-products" class="font-display tabular-nums text-3xl font-bold text-[#8C4A27]">-</div>
+              <div class="mt-0.5 text-xs font-medium text-stone-600">Aktif Seçki</div>
+            </div>
+            <div class="rounded-xl bg-stone-100/90 p-3">
+              <div class="font-display tabular-nums text-3xl font-bold text-[#1F1916]">24s</div>
+              <div class="mt-0.5 text-xs font-medium text-stone-600">Taze Kargo</div>
+            </div>
+            <div class="rounded-xl bg-stone-100/90 p-3">
+              <div class="font-display tabular-nums text-3xl font-bold text-[#1F1916]">%100</div>
+              <div class="mt-0.5 text-xs font-medium text-stone-600">Katkısız</div>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-stone-600">
+            Her paket tek yönlü valfli özel ambalajlarda, kavrum tarihi damgalı olarak hazırlanır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürün Koleksiyonu -->
+  <section id="koleksiyon" class="reveal-section py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex flex-col justify-between gap-6 border-b border-stone-200 pb-8 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.16em] text-[#8C4A27] uppercase">Güncel Katalog</span>
+          <h2 class="mt-2 text-4xl font-bold text-[#1F1916] sm:text-5xl">Seçki &amp; İmza Harmanlar</h2>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-stone-600">
+            Köken, demleme önerisi ve gövde profiliyle birlikte hazırlanan kavrum ve botanik harman seçkimiz.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="filter-buttons">
+          <button data-cat="hepsi" class="filter-btn rounded-full bg-[#1F1916] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-sm">Tümü</button>
+          <button data-cat="kahve" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Nitelikli Kahve</button>
+          <button data-cat="cay" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Bitki &amp; Çay</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- İnteraktif Kavrum & Demleme Rehberi -->
+  <section id="rehber" class="reveal-section border-y border-stone-200 bg-white py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold tracking-[0.16em] text-[#8C4A27] uppercase">İnteraktif Reçete</span>
+          <h2 class="mt-2 text-4xl font-bold text-[#1F1916]">Demleme &amp; Öğütüm Rehberi</h2>
+          <p class="mt-3 text-sm leading-relaxed text-stone-600">
+            Ekipmanına ve seçtiğin gramaja göre önerilen su sıcaklığını, demleme süresini ve ideal oranı anında hesapla.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2" id="brew-method-tabs">
+            <button type="button" data-method="v60" class="brew-tab rounded-full bg-[#8C4A27] px-4 py-2 text-xs font-semibold text-white">V60 Filtre</button>
+            <button type="button" data-method="espresso" class="brew-tab rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-stone-700">Espresso</button>
+            <button type="button" data-method="french" class="brew-tab rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-stone-700">French Press</button>
+            <button type="button" data-method="botanik" class="brew-tab rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-stone-700">Bitki Çayı</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl border border-stone-200 bg-[#FAF7F2] p-6 shadow-sm sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+              <div>
+                <div id="brew-title" class="font-display text-2xl font-bold text-[#1F1916]">V60 Filtre Reçetesi</div>
+                <p id="brew-grind" class="mt-0.5 text-xs font-semibold text-[#8C4A27]">Öğütüm: Orta-İnce (Deniz Tuzu Kıvamı)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="dose-input" class="text-xs font-semibold text-stone-600">Miktar (g):</label>
+                <input id="dose-input" type="number" min="2" max="100" value="15"
+                  class="tabular-nums w-20 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-center text-sm font-bold text-[#1F1916] focus:border-[#8C4A27] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-stone-200 bg-white p-4">
+                <span class="text-[11px] font-semibold text-stone-400 uppercase">Önerilen Su</span>
+                <div id="brew-water" class="font-display tabular-nums mt-1 text-2xl font-bold text-[#1F1916]">250 ml</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-4">
+                <span class="text-[11px] font-semibold text-stone-400 uppercase">Su Sıcaklığı</span>
+                <div id="brew-temp" class="font-display tabular-nums mt-1 text-2xl font-bold text-[#8C4A27]">93°C</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-4">
+                <span class="text-[11px] font-semibold text-stone-400 uppercase">Demleme Süresi</span>
+                <div id="brew-time" class="font-display tabular-nums mt-1 text-2xl font-bold text-[#1F1916]">02:45 dk</div>
+              </div>
+            </div>
+
+            <p id="brew-tip" class="mt-5 rounded-xl bg-white/80 p-3.5 text-xs leading-relaxed text-stone-600 border border-stone-200/70">
+              İlk 45 ml su ile 30 saniye ön demleme (blooming) yapıp kalan suyu dairesel hareketlerle ekleyin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kavurma Felsefesi -->
+  <section id="atolye" class="reveal-section border-b border-stone-200 bg-[#F3EDE4] py-24">
+    <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <div class="grid grid-cols-2 gap-4">
+          <img
+            src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+            alt="Espresso demleme ve kahve fincanı"
+            class="h-72 w-full rounded-2xl object-cover shadow-md sm:h-80"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=80"
+            alt="Kahve kavurma tamburu ve çekirdekler"
+            class="mt-8 h-72 w-full rounded-2xl object-cover shadow-md sm:h-80"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <span class="text-xs font-semibold tracking-[0.16em] text-[#8C4A27] uppercase">Zanaat &amp; Süreç</span>
+        <h2 class="mt-3 text-4xl font-bold leading-tight text-[#1F1916] sm:text-5xl">
+          Her çekirdeğin karakterini koruyan yavaş kavrum.
+        </h2>
+        <p class="mt-5 text-sm leading-relaxed text-stone-600 sm:text-base">
+          Endüstriyel yüksek ısı yerine, çekirdeğin içindeki doğal şekerleri ve aromatik yağları ortaya çıkaran düşük hacimli tambur profilleri kullanıyoruz. Bitki çaylarımızda ise esans değil, bütün yaprak ve çiçek kuruları yer alır.
+        </p>
+
+        <div class="mt-8 space-y-5 border-t border-stone-300/80 pt-7">
+          <div class="flex gap-4">
+            <span class="font-display tabular-nums text-2xl font-bold text-[#8C4A27]">01.</span>
+            <div>
+              <h3 class="text-base font-bold text-[#1F1916]">İzlenebilir Hasat &amp; Tek Köken</h3>
+              <p class="mt-1 text-xs leading-relaxed text-stone-600">Hasat yılı güncel yeşil çekirdekler ve mevsiminde toplanmış doğal bitkiler.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="font-display tabular-nums text-2xl font-bold text-[#8C4A27]">02.</span>
+            <div>
+              <h3 class="text-base font-bold text-[#1F1916]">Sipariş Sonrası Kavrum</h3>
+              <p class="mt-1 text-xs leading-relaxed text-stone-600">Raflarda bayatlamış stok yerine haftalık kavrum takvimine göre taze paketleme.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atölyeden Kareler -->
+  <section id="galeri" class="reveal-section py-24">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center">
+        <span class="text-xs font-semibold tracking-[0.16em] text-[#8C4A27] uppercase">Görsel Günlük</span>
+        <h2 class="mt-2 text-4xl font-bold text-[#1F1916]">Atölyeden Kareler</h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <div class="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <div class="h-72 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+              alt="Pour over filtre kahve demleme"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="text-base font-bold text-[#1F1916]">V60 &amp; Pour-Over Seçkileri</h3>
+            <p class="mt-0.5 text-xs text-stone-500">Temiz içimli, meyvemsi ve çiçeksi profil</p>
+          </div>
+        </div>
+
+        <div class="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <div class="h-72 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80"
+              alt="Kavrulmuş kahve çekirdekleri yakın çekim"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="text-base font-bold text-[#1F1916]">Orta &amp; Koyu Espresso Profilleri</h3>
+            <p class="mt-0.5 text-xs text-stone-500">Yoğun krema, kakao ve kavrulmuş fındık notaları</p>
+          </div>
+        </div>
+
+        <div class="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <div class="h-72 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=900&q=80"
+              alt="Doğal bitki çayı harmanı"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="text-base font-bold text-[#1F1916]">Botanik &amp; Kök Harmanları</h3>
+            <p class="mt-0.5 text-xs text-stone-500">Bütün yaprak ıhlamur, dağ kekiği ve tarçın kabuğu</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Özel Harman / Toptan Teklif Formu -->
+  <section id="teklif" class="reveal-section border-t border-stone-200 bg-[#F3EDE4] py-24">
+    <div class="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <span class="text-xs font-semibold tracking-[0.16em] text-[#8C4A27] uppercase">Kurumsal &amp; B2B</span>
+        <h2 class="mt-3 text-4xl font-bold text-[#1F1916]">Mekanınıza Özel İmza Harman</h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone-600">
+          Kafeniz, restoranınız veya ofisiniz için damak tadınıza özel kavrum profili oluşturalım. Formu doldurduğunuzda tadım numunesi ve toptan fiyat listemizi iletiyoruz.
+        </p>
+
+        <div class="mt-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <div class="text-xs font-semibold tracking-wider text-stone-500 uppercase">Atölye İletişim</div>
+          <div class="mt-1 text-sm font-bold text-[#1F1916]">atolye@karakok.com.tr</div>
+          <div class="mt-1 text-xs text-stone-500">Hafta içi numune gönderimi ve özel harman danışmanlığı</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7">
+        <form id="inquiry-form" class="space-y-4 rounded-2xl border border-stone-200 bg-white p-7 shadow-sm sm:p-9">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-stone-700">İşletme / Kişi Adı</label>
+              <input type="text" name="business_name" required placeholder="Örn: Kuzey Kafe"
+                class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1F1916] placeholder-stone-400 focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-stone-700">E-posta Adresi</label>
+              <input type="email" name="contact_email" required placeholder="ornek@isletme.com"
+                class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1F1916] placeholder-stone-400 focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-stone-700">Talep Türü</label>
+            <select name="blend_type"
+              class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none">
+              <option value="Toptan Espresso & Filtre">Toptan Espresso &amp; Filtre Kahve</option>
+              <option value="Özel İmza Harman">Mekana Özel İmza Harman Geliştirme</option>
+              <option value="Butik Bitki Çayı Seçkisi">Butik Bitki Çayı Seçkisi</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-stone-700">Notunuz &amp; Tahmini Aylık Tüketim</label>
+            <textarea name="message" rows="3" required placeholder="Aylık kg beklentiniz, tercih ettiğiniz kavrum profili veya tadım notları..."
+              class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#1F1916] placeholder-stone-400 focus:border-[#8C4A27] focus:bg-white focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full rounded-xl bg-[#8C4A27] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#70391C]">
+            Numune &amp; Teklif Talebi Gönder
+          </button>
+          <p id="form-feedback" class="hidden text-center text-xs font-semibold"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ürün Ayrıntı Penceresi -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-2xl overflow-hidden rounded-3xl border border-stone-200 bg-[#FAF7F2] shadow-2xl">
+      <div class="grid md:grid-cols-12">
+        <div class="h-60 md:col-span-5 md:h-auto">
+          <img id="detail-img" src="" alt="" class="h-full w-full object-cover" />
+        </div>
+        <div class="flex flex-col justify-between p-6 md:col-span-7">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="detail-badge" class="rounded-full border px-3 py-0.5 text-xs font-semibold"></span>
+              <button id="detail-close" class="rounded-lg px-2 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+            </div>
+            <h3 id="detail-title" class="mt-3 text-2xl font-bold text-[#1F1916]"></h3>
+            <p id="detail-notes" class="mt-1 text-xs font-semibold text-[#8C4A27]"></p>
+            <p id="detail-desc" class="mt-3 text-xs leading-relaxed text-stone-600"></p>
+
+            <dl class="mt-4 space-y-2 rounded-2xl border border-stone-200 bg-white p-3.5 text-xs">
+              <div class="flex justify-between gap-3">
+                <dt class="font-semibold text-stone-500">Köken / Hasat</dt>
+                <dd id="detail-origin" class="text-right font-medium text-[#1F1916]"></dd>
+              </div>
+              <div class="flex justify-between gap-3 border-t border-stone-100 pt-2">
+                <dt class="font-semibold text-stone-500">Demleme Önerisi</dt>
+                <dd id="detail-brew" class="text-right font-medium text-[#1F1916]"></dd>
+              </div>
+              <div class="flex justify-between gap-3 border-t border-stone-100 pt-2">
+                <dt class="font-semibold text-stone-500">Gövde / Karakter</dt>
+                <dd id="detail-body" class="text-right font-medium text-[#1F1916]"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-stone-200 pt-4">
+            <div>
+              <span id="detail-weight" class="tabular-nums text-xs text-stone-500"></span>
+              <div id="detail-price" class="tabular-nums text-lg font-bold text-[#1F1916]"></div>
+            </div>
+            <button id="detail-add-btn" class="rounded-full bg-[#8C4A27] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#70391C]">
+              Sepete Ekle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sepet Çekmecesi -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-stone-950/50 backdrop-blur-sm">
+    <div class="ml-auto flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-[#FAF7F2] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+        <h3 class="text-2xl font-bold text-[#1F1916]">Sepetiniz</h3>
+        <button id="cart-close" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+      </div>
+      <div id="cart-items" class="mt-4 flex-1 space-y-3 overflow-y-auto text-sm"></div>
+      <div class="border-t border-stone-200 pt-4">
+        <div class="flex items-center justify-between text-sm font-semibold">
+          <span class="text-stone-600">Ara Toplam</span>
+          <span id="cart-total" class="tabular-nums text-lg font-bold text-[#8C4A27]">0 TL</span>
+        </div>
+        <button id="checkout-btn" class="mt-4 w-full rounded-xl bg-[#1F1916] py-3 text-sm font-semibold text-white transition hover:bg-stone-800">
+          Satın Alma Ekranına Geç
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Görsel Niyetli Satın Alma Ekranı -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/65 p-4 backdrop-blur-sm">
+    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-stone-200 bg-[#FAF7F2] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-0.5 text-[11px] font-semibold text-[#8C4A27]">
+            <span>GÖRSEL SUNUM MODU</span>
+            <span>•</span>
+            <span>VERİ GİRİŞİ KİLİTLİ</span>
+          </div>
+          <h3 class="mt-2 text-2xl font-bold text-[#1F1916]">Satın Alma Önizleme Ekranı</h3>
+          <p class="mt-0.5 text-xs text-stone-500">Ödeme yöntemi, kart bilgileri ve teslimat adresi rastgele oluşturulur; manuel yazım kapalıdır.</p>
+        </div>
+        <button id="checkout-close" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3">
+        <div class="text-xs text-stone-600">
+          Aktif Rastgele Ödeme Yöntemi: <strong id="random-method-label" class="text-[#8C4A27]">-</strong>
+        </div>
+        <button type="button" id="reroll-btn"
+          class="rounded-full border border-stone-300 bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-semibold text-[#1F1916] transition hover:border-[#8C4A27] hover:text-[#8C4A27]">
+          ↻ Yeni Rastgele Veri Üret
+        </button>
+      </div>
+
+      <div class="mt-5">
+        <div class="mb-2 text-xs font-semibold tracking-wider text-stone-500 uppercase">Ödeme Seçenekleri (Rastgele Belirlenir)</div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div id="method-card-box" class="pointer-events-none select-none rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1F1916]">01 / Kart ile Ödeme</span>
+              <span id="badge-card-method" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold"></span>
+            </div>
+            <p class="mt-1 text-[11px] text-stone-500">Otomatik oluşturulan sanal kart önizlemesi</p>
+          </div>
+
+          <div id="method-cod-box" class="pointer-events-none select-none rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1F1916]">02 / Kapıda Ödeme</span>
+              <span id="badge-cod-method" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold"></span>
+            </div>
+            <p class="mt-1 text-[11px] text-stone-500">Teslimat anında nakit veya temassız özet</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 rounded-2xl border-2 border-amber-300/90 bg-white p-5 select-none shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold tracking-wider text-stone-500 uppercase">Kart Bilgileri</span>
+            <span class="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-red-700">
+              ÖRNEK / GERÇEK DEĞİLDİR
+            </span>
+          </div>
+          <span id="mock-card-brand" class="rounded bg-stone-100 px-2 py-0.5 text-[11px] font-bold text-stone-700">-</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-12">
+          <div class="sm:col-span-12">
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Kart Sahibi (Örnek)</label>
+            <input id="mock-card-holder" type="text" readonly disabled tabindex="-1"
+              class="w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-semibold text-stone-700" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Kart Numarası (İlk 4 &amp; Son 4)</label>
+            <input id="mock-card-number" type="text" readonly disabled tabindex="-1"
+              class="tabular-nums w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-bold tracking-wider text-stone-800" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Son Kullanma</label>
+            <input id="mock-card-expiry" type="text" readonly disabled tabindex="-1"
+              class="tabular-nums w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-semibold text-stone-700" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Güvenlik Kodu</label>
+            <input id="mock-card-cvv" type="text" readonly disabled tabindex="-1"
+              class="tabular-nums w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-semibold text-stone-700" />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-stone-200 bg-white p-5 select-none">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+          <span class="text-xs font-bold tracking-wider text-stone-500 uppercase">Teslimat Adresi (Salt Okunur)</span>
+          <span id="mock-address-tag" class="text-[11px] font-semibold text-[#8C4A27]">-</span>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Alıcı Adı</label>
+            <input id="mock-recipient" type="text" readonly disabled tabindex="-1"
+              class="w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-semibold text-stone-700" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Şehir / Bölge</label>
+            <input id="mock-city" type="text" readonly disabled tabindex="-1"
+              class="w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-semibold text-stone-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-[11px] font-semibold text-stone-500">Açık Adres</label>
+            <input id="mock-address-line" type="text" readonly disabled tabindex="-1"
+              class="w-full cursor-not-allowed rounded-xl border border-stone-200 bg-stone-100/80 px-3.5 py-2 text-xs font-medium text-stone-700" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo Sipariş Fişi / Özeti -->
+      <div id="receipt-card" class="mt-5 hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-2.5">
+          <div>
+            <span class="text-[10px] font-bold tracking-wider text-emerald-800 uppercase">Demo Sipariş Fişi</span>
+            <div id="receipt-code" class="tabular-nums text-sm font-bold text-[#1F1916]"></div>
+          </div>
+          <button type="button" id="copy-receipt-btn"
+            class="rounded-full border border-emerald-300 bg-white px-3 py-1 text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100">
+            Özeti Kopyala
+          </button>
+        </div>
+        <pre id="receipt-text" class="mt-2.5 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-stone-700"></pre>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-between gap-4 border-t border-stone-200 pt-5 sm:flex-row">
+        <div>
+          <span class="text-xs text-stone-500">Önizleme Sipariş Tutarı</span>
+          <div id="checkout-total" class="tabular-nums text-2xl font-bold text-[#8C4A27]">0 TL</div>
+        </div>
+        <button type="button" id="confirm-demo-order"
+          class="w-full rounded-full bg-[#8C4A27] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#70391C] sm:w-auto">
+          Demo Siparişi Onayla
+        </button>
+      </div>
+      <p id="checkout-status" class="mt-3 hidden text-center text-xs font-semibold text-emerald-700"></p>
+    </div>
+  </div>
+
+  <!-- En Alt Bar -->
+  <footer class="border-t border-stone-200 bg-white py-10 text-xs text-stone-500">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
+      <div class="flex items-center gap-3">
+        <img src="/logo.jpeg" alt="KARA & KÖK" class="h-10 w-10 rounded-full border border-stone-200 object-cover" />
+        <div>
+          <div class="font-bold tracking-wider text-[#1F1916]">KARA &amp; KÖK</div>
+          <p class="text-stone-500">Butik Kahve &amp; Botanik Harman Atölyesi</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-center sm:text-right">
+        <span>Tasarım &amp; Geliştirme iş birliği:</span>
+        <a
+          href="https://kadryon.com.tr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[#1F1916] underline decoration-[#8C4A27]/50 underline-offset-4 transition hover:text-[#8C4A27]"
+        >
+          Kadryon Studios
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

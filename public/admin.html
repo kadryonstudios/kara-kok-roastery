@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönetim Merkezi — KARA &amp; KÖK</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #FAF7F2;
+      color: #1F1916;
+    }
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Üst Çubuk -->
+  <header class="sticky top-0 z-30 border-b border-stone-200 bg-[#FAF7F2]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <div class="flex items-center gap-3.5">
+        <img src="/logo.jpeg" alt="KARA & KÖK" class="h-10 w-10 rounded-full border border-stone-300 object-cover shadow-sm" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-lg font-bold text-[#1F1916]">KARA &amp; KÖK</span>
+            <span class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#8C4A27] uppercase">
+              SQLite Yönetim
+            </span>
+          </div>
+          <p class="text-xs text-stone-500">Ürün ekleme, düzenleme, silme ve B2B talep kontrolü</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="refresh-all-btn"
+          class="rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition hover:border-[#8C4A27] hover:text-[#8C4A27]">
+          ↻ Verileri Yenile
+        </button>
+        <a href="/"
+          class="rounded-full bg-[#1F1916] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:bg-stone-800">
+          ← Vitrine Dön
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-8 px-6 py-8">
+
+    <!-- Özet İstatistik Kartları -->
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <span class="text-[11px] font-bold tracking-wider text-stone-400 uppercase">Toplam Ürün</span>
+        <div id="metric-products" class="font-display tabular-nums mt-1 text-3xl font-bold text-[#1F1916]">0</div>
+        <p class="mt-1 text-xs text-stone-500">SQLite `products` tablosu</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <span class="text-[11px] font-bold tracking-wider text-stone-400 uppercase">Kahve / Botanik Çay</span>
+        <div id="metric-split" class="font-display tabular-nums mt-1 text-3xl font-bold text-[#8C4A27]">0 / 0</div>
+        <p class="mt-1 text-xs text-stone-500">Kategori dağılımı</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <span class="text-[11px] font-bold tracking-wider text-stone-400 uppercase">Toplam Teklif Talebi</span>
+        <div id="metric-inquiries" class="font-display tabular-nums mt-1 text-3xl font-bold text-[#1F1916]">0</div>
+        <p class="mt-1 text-xs text-stone-500">Kurumsal &amp; özel harman</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <span class="text-[11px] font-bold tracking-wider text-stone-400 uppercase">Yeni / Bekleyen</span>
+        <div id="metric-new" class="font-display tabular-nums mt-1 text-3xl font-bold text-emerald-700">0</div>
+        <p class="mt-1 text-xs text-stone-500">İşlem bekleyen başvurular</p>
+      </div>
+    </section>
+
+    <!-- Üst Bölüm: Ürün Formu (Ekle/Düzenle) + Ürün Kataloğu -->
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+
+      <!-- Sol: Ürün Ekleme & Düzenleme Formu -->
+      <section class="lg:col-span-5">
+        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-7">
+          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-4">
+            <div>
+              <span id="form-mode-badge" class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#8C4A27] uppercase">
+                Yeni Kayıt Modu
+              </span>
+              <h2 id="form-heading" class="mt-1.5 text-2xl font-bold text-[#1F1916]">Yeni Harman Ekle</h2>
+            </div>
+            <button type="button" id="cancel-edit-btn" class="hidden rounded-full border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-600 hover:bg-stone-100">
+              Vazgeç
+            </button>
+          </div>
+
+          <form id="product-form" class="mt-5 space-y-4">
+            <input type="hidden" name="id" id="product-id-input" />
+
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-stone-700">Ürün / Harman Adı *</label>
+              <input type="text" name="name" id="f-name" required placeholder="Örn: Kolombiya Huila Seçkisi"
+                class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Kategori *</label>
+                <select name="category" id="f-category"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none">
+                  <option value="kahve">Kahve</option>
+                  <option value="cay">Bitki &amp; Çay</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Gramaj *</label>
+                <input type="text" name="weight" id="f-weight" required placeholder="250g"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Fiyat (TL) *</label>
+                <input type="number" name="price" id="f-price" required min="1" placeholder="360"
+                  class="tabular-nums w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-stone-700">Tadım Notları *</label>
+              <input type="text" name="notes" id="f-notes" required placeholder="Karamel, yeşil elma, dengeli asidite"
+                class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-sm text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Köken / Hasat</label>
+                <input type="text" name="origin" id="f-origin" placeholder="Huila Bölgesi • 1750m"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-xs text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Demleme Önerisi</label>
+                <input type="text" name="brew_method" id="f-brew" placeholder="V60 • 93°C (2:30 dk)"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-xs text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Gövde / Karakter</label>
+                <input type="text" name="body_level" id="f-body" placeholder="Orta Gövde • Tatlı Bitiş"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-xs text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-stone-700">Özel Görsel URL (Opsiyonel)</label>
+                <input type="text" name="image_url" id="f-image" placeholder="https://... veya boş bırak"
+                  class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-2 text-xs text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-stone-700">Ayrıntılı Açıklama</label>
+              <textarea name="description" id="f-description" rows="2" placeholder="Kavrum profili, demleme ipuçları veya bitki içeriği..."
+                class="w-full rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-xs text-[#1F1916] focus:border-[#8C4A27] focus:bg-white focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" id="submit-product-btn"
+              class="w-full rounded-xl bg-[#8C4A27] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#70391C]">
+              Ürünü Veritabanına Kaydet
+            </button>
+            <p id="product-feedback" class="hidden text-center text-xs font-semibold"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Sağ: Ürün Listesi (Filtreleme, Düzenleme, Silme) -->
+      <section class="lg:col-span-7">
+        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-7">
+          <div class="flex flex-col justify-between gap-4 border-b border-stone-100 pb-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 class="text-2xl font-bold text-[#1F1916]">Kayıtlı Ürünler</h2>
+              <p class="text-xs text-stone-500">Düzenle ile forma aktarabilir veya Sil ile kalıcı kaldırabilirsin.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="admin-cat-filter"
+                class="rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-stone-700 focus:border-[#8C4A27] focus:outline-none">
+                <option value="hepsi">Tüm Kategoriler</option>
+                <option value="kahve">Kahve</option>
+                <option value="cay">Bitki &amp; Çay</option>
+              </select>
+              <input type="search" id="admin-search" placeholder="Ürün veya not ara..."
+                class="w-40 rounded-xl border border-stone-300 bg-[#FAF7F2] px-3 py-1.5 text-xs text-[#1F1916] placeholder-stone-400 focus:border-[#8C4A27] focus:bg-white focus:outline-none sm:w-48" />
+            </div>
+          </div>
+
+          <div id="admin-products-list" class="mt-5 space-y-3">
+            <p class="py-10 text-center text-xs text-stone-400">Ürünler yükleniyor...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Alt Bölüm: Gelen Teklif Talepleri Yönetimi -->
+    <section class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-7">
+      <div class="flex flex-col justify-between gap-3 border-b border-stone-100 pb-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-2xl font-bold text-[#1F1916]">Gelen Özel Harman &amp; Toptan Talepleri</h2>
+          <p class="text-xs text-stone-500">Vitrin formundan gelen başvuruların durumunu güncelle, kopyala veya sil.</p>
+        </div>
+        <select id="inquiry-status-filter"
+          class="rounded-xl border border-stone-300 bg-[#FAF7F2] px-3.5 py-2 text-xs font-semibold text-stone-700 focus:border-[#8C4A27] focus:outline-none">
+          <option value="Tümü">Tüm Durumlar</option>
+          <option value="Yeni">Yeni</option>
+          <option value="Numune Gönderildi">Numune Gönderildi</option>
+          <option value="Görüşülüyor">Görüşülüyor</option>
+          <option value="Tamamlandı">Tamamlandı</option>
+        </select>
+      </div>
+
+      <div id="inquiries-list" class="mt-5 grid gap-4 md:grid-cols-2">
+        <p class="col-span-full py-10 text-center text-xs text-stone-400">Talepler yükleniyor...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const productForm = document.getElementById('product-form');
+    const productIdInput = document.getElementById('product-id-input');
+    const formModeBadge = document.getElementById('form-mode-badge');
+    const formHeading = document.getElementById('form-heading');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const submitProductBtn = document.getElementById('submit-product-btn');
+    const productFeedback = document.getElementById('product-feedback');
+
+    const adminProductsList = document.getElementById('admin-products-list');
+    const adminCatFilter = document.getElementById('admin-cat-filter');
+    const adminSearch = document.getElementById('admin-search');
+
+    const inquiriesList = document.getElementById('inquiries-list');
+    const inquiryStatusFilter = document.getElementById('inquiry-status-filter');
+    const refreshAllBtn = document.getElementById('refresh-all-btn');
+
+    const metricProducts = document.getElementById('metric-products');
+    const metricSplit = document.getElementById('metric-split');
+    const metricInquiries = document.getElementById('metric-inquiries');
+    const metricNew = document.getElementById('metric-new');
+
+    let productsCache = [];
+    let inquiriesCache = [];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showFeedback(el, message, isError = false) {
+      el.textContent = message;
+      el.className = `block text-center text-xs font-semibold ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+    }
+
+    function resetProductForm() {
+      productForm.reset();
+      productIdInput.value = '';
+      formModeBadge.textContent = 'Yeni Kayıt Modu';
+      formModeBadge.className = 'rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#8C4A27] uppercase';
+      formHeading.textContent = 'Yeni Harman Ekle';
+      submitProductBtn.textContent = 'Ürünü Veritabanına Kaydet';
+      cancelEditBtn.classList.add('hidden');
+    }
+
+    cancelEditBtn.addEventListener('click', () => {
+      resetProductForm();
+      productFeedback.classList.add('hidden');
+    });
+
+    function updateMetrics() {
+      const coffeeCount = productsCache.filter((p) => p.category === 'kahve').length;
+      const teaCount = productsCache.filter((p) => p.category === 'cay').length;
+      const newInqCount = inquiriesCache.filter((i) => (i.status || 'Yeni') === 'Yeni').length;
+
+      metricProducts.textContent = productsCache.length;
+      metricSplit.textContent = `${coffeeCount} / ${teaCount}`;
+      metricInquiries.textContent = inquiriesCache.length;
+      metricNew.textContent = newInqCount;
+    }
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        productsCache = await res.json();
+        updateMetrics();
+        renderAdminProducts();
+      } catch (err) {
+        adminProductsList.innerHTML = '<p class="py-8 text-center text-xs text-red-600">Ürünler yüklenemedi.</p>';
+      }
+    }
+
+    function renderAdminProducts() {
+      const catVal = adminCatFilter.value;
+      const q = adminSearch.value.trim().toLowerCase();
+
+      const filtered = productsCache.filter((p) => {
+        const matchCat = catVal === 'hepsi' || p.category === catVal;
+        const matchQuery = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.notes.toLowerCase().includes(q) ||
+          (p.origin || '').toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        adminProductsList.innerHTML = '<p class="py-10 text-center text-xs text-stone-400">Filtreye uygun ürün bulunamadı.</p>';
+        return;
+      }
+
+      adminProductsList.innerHTML = filtered.map((p) => {
+        const isCoffee = p.category === 'kahve';
+        const badgeClass = isCoffee
+          ? 'border-amber-200 bg-amber-50 text-[#8C4A27]'
+          : 'border-emerald-200 bg-emerald-50 text-emerald-800';
+
+        return `
+          <div class="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-[#FAF7F2] p-4 sm:flex-row sm:items-center">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${badgeClass}">
+                  ${isCoffee ? 'Kahve' : 'Bitki Çayı'}
+                </span>
+                <span class="tabular-nums text-xs font-bold text-[#1F1916]">${escapeHtml(p.name)}</span>
+                <span class="tabular-nums rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-stone-600 border border-stone-200">
+                  ${escapeHtml(p.weight)} • ${p.price} TL
+                </span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-[#8C4A27]">${escapeHtml(p.notes)}</p>
+              <div class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-500">
+                <span>Köken: <strong class="font-medium text-stone-700">${escapeHtml(p.origin || '-')}</strong></span>
+                <span>Demleme: <strong class="font-medium text-stone-700">${escapeHtml(p.brew_method || '-')}</strong></span>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2">
+              <button type="button" onclick="startEditProduct(${p.id})"
+                class="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#1F1916] transition hover:border-[#8C4A27] hover:text-[#8C4A27]">
+                Düzenle
+              </button>
+              <button type="button" onclick="deleteProduct(${p.id}, '${escapeHtml(p.name).replace(/'/g, "\\'")}')"
+                class="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-600 hover:text-white">
+                Sil
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.startEditProduct = function (id) {
+      const item = productsCache.find((p) => p.id === id);
+      if (!item) return;
+
+      productIdInput.value = item.id;
+      document.getElementById('f-name').value = item.name;
+      document.getElementById('f-category').value = item.category;
+      document.getElementById('f-weight').value = item.weight;
+      document.getElementById('f-price').value = item.price;
+      document.getElementById('f-notes').value = item.notes;
+      document.getElementById('f-origin').value = item.origin || '';
+      document.getElementById('f-brew').value = item.brew_method || '';
+      document.getElementById('f-body').value = item.body_level || '';
+      document.getElementById('f-image').value = item.image_url || '';
+      document.getElementById('f-description').value = item.description || '';
+
+      formModeBadge.textContent = `Düzenleme Modu (#${item.id})`;
+      formModeBadge.className = 'rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-blue-700 uppercase';
+      formHeading.textContent = 'Ürünü Güncelle';
+      submitProductBtn.textContent = 'Değişiklikleri Kaydet';
+      cancelEditBtn.classList.remove('hidden');
+      productFeedback.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteProduct = async function (id, name) {
+      const ok = window.confirm(`"${name}" ürününü veritabanından kalıcı olarak silmek istediğine emin misin?`);
+      if (!ok) return;
+
+      try {
+        const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Silme başarısız');
+
+        if (Number(productIdInput.value) === id) {
+          resetProductForm();
+        }
+        showFeedback(productFeedback, `"${name}" silindi.`);
+        await loadProducts();
+      } catch (err) {
+        showFeedback(productFeedback, err.message, true);
+      }
+    };
+
+    productForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = Object.fromEntries(new FormData(productForm).entries());
+      const editId = raw.id ? Number(raw.id) : null;
+      delete raw.id;
+
+      try {
+        const url = editId ? `/api/products/${editId}` : '/api/products';
+        const method = editId ? 'PUT' : 'POST';
+
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(raw)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'İşlem başarısız');
+
+        showFeedback(
+          productFeedback,
+          editId ? `"${data.name}" güncellendi.` : `"${data.name}" veritabanına eklendi.`
+        );
+        resetProductForm();
+        await loadProducts();
+      } catch (err) {
+        showFeedback(productFeedback, err.message, true);
+      }
+    });
+
+    async function loadInquiries() {
+      try {
+        const res = await fetch('/api/inquiries');
+        inquiriesCache = await res.json();
+        updateMetrics();
+        renderInquiries();
+      } catch (err) {
+        inquiriesList.innerHTML = '<p class="col-span-full py-8 text-center text-xs text-red-600">Talepler alınamadı.</p>';
+      }
+    }
+
+    function renderInquiries() {
+      const statusFilter = inquiryStatusFilter.value;
+      const rows = inquiriesCache.filter((r) => {
+        const st = r.status || 'Yeni';
+        return statusFilter === 'Tümü' || st === statusFilter;
+      });
+
+      if (!rows.length) {
+        inquiriesList.innerHTML = '<p class="col-span-full py-10 text-center text-xs text-stone-400">Bu durumda talep bulunmuyor.</p>';
+        return;
+      }
+
+      const statuses = ['Yeni', 'Numune Gönderildi', 'Görüşülüyor', 'Tamamlandı'];
+
+      inquiriesList.innerHTML = rows.map((r) => {
+        const currentStatus = r.status || 'Yeni';
+        const optionsHtml = statuses.map((st) =>
+          `<option value="${st}" ${st === currentStatus ? 'selected' : ''}>${st}</option>`
+        ).join('');
+
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-[#FAF7F2] p-5">
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-[#1F1916]">${escapeHtml(r.business_name)}</h3>
+                  <p class="text-xs text-stone-500">${escapeHtml(r.contact_email)} • <span class="tabular-nums">${escapeHtml(r.created_at)}</span></p>
+                </div>
+                <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-0.5 text-[11px] font-semibold text-[#8C4A27]">
+                  ${escapeHtml(r.blend_type)}
+                </span>
+              </div>
+              <p class="mt-3 rounded-xl border border-stone-200/80 bg-white p-3 text-xs leading-relaxed text-stone-700">
+                ${escapeHtml(r.message)}
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200/80 pt-3">
+              <select onchange="updateInquiryStatus(${r.id}, this.value)"
+                class="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 focus:border-[#8C4A27] focus:outline-none">
+                ${optionsHtml}
+              </select>
+
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyInquiryEmail('${escapeHtml(r.contact_email).replace(/'/g, "\\'")}')"
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-[#8C4A27] hover:text-[#8C4A27]">
+                  E-posta Kopyala
+                </button>
+                <button type="button" onclick="deleteInquiry(${r.id})"
+                  class="rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-600 hover:text-white">
+                  Sil
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updateInquiryStatus = async function (id, status) {
+      try {
+        const res = await fetch(`/api/inquiries/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        if (!res.ok) return;
+        await loadInquiries();
+      } catch (_) {}
+    };
+
+    window.deleteInquiry = async function (id) {
+      if (!window.confirm('Bu teklif talebini silmek istediğine emin misin?')) return;
+      try {
+        const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
+        if (!res.ok) return;
+        await loadInquiries();
+      } catch (_) {}
+    };
+
+    window.copyInquiryEmail = async function (email) {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (_) {}
+    };
+
+    adminCatFilter.addEventListener('change', renderAdminProducts);
+    adminSearch.addEventListener('input', renderAdminProducts);
+    inquiryStatusFilter.addEventListener('change', renderInquiries);
+    refreshAllBtn.addEventListener('click', () => {
+      loadProducts();
+      loadInquiries();
+    });
+
+    loadProducts();
+    loadInquiries();
+  </script>
+</body>
+</html>
