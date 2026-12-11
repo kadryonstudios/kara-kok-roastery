@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KARA &amp; KÖK — Nitelikli Kahve &amp; Botanik Harman Atölyesi</title>
-  <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,19 +38,12 @@
   </style>
 </head>
 <body class="antialiased selection:bg-[#8C4A27]/15 selection:text-[#5C2E14]">
-<!-- En Köşe Demo Admin Paneli Bağlantısı -->
-<a href="admin.html"
-  title="Görünür Demo Admin Panelini Aç"
-  class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#8C4A27]/30 bg-[#1F1916] px-4 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#8C4A27]">
-  <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-  <span>Demo Admin Paneline Git</span>
-  <span aria-hidden="true">→</span>
-</a>
+
   <!-- Üst Menü -->
   <header class="fixed top-0 left-0 right-0 z-40 border-b border-stone-200/80 bg-[#FAF7F2]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
       <a href="#" class="flex items-center gap-3.5">
-        <img src="/logo.jpeg" alt="KARA & KÖK Logo" class="h-10 w-10 rounded-full border border-stone-300 object-cover shadow-sm" />
+        <img src="./logo.jpeg" alt="KARA &amp; KÖK Logo" class="h-10 w-10 rounded-full border border-stone-300 object-cover shadow-sm" />
         <div>
           <span class="font-display block text-base font-bold tracking-tight text-[#1F1916]">KARA &amp; KÖK</span>
           <span class="block text-[11px] font-medium tracking-[0.14em] text-stone-500 uppercase">Kahve &amp; Botanik</span>
@@ -66,7 +59,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button id="cart-toggle" class="flex items-center gap-2.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#1F1916] shadow-sm transition hover:border-[#8C4A27]">
+        <button id="cart-toggle" type="button" class="flex items-center gap-2.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#1F1916] shadow-sm transition hover:border-[#8C4A27]">
           <span>Sepetim</span>
           <span id="cart-count" class="tabular-nums flex h-5 w-5 items-center justify-center rounded-full bg-[#8C4A27] text-[11px] font-bold text-white">0</span>
         </button>
@@ -153,9 +146,9 @@
         </div>
 
         <div class="flex flex-wrap gap-2" id="filter-buttons">
-          <button data-cat="hepsi" class="filter-btn rounded-full bg-[#1F1916] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-sm">Tümü</button>
-          <button data-cat="kahve" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Nitelikli Kahve</button>
-          <button data-cat="cay" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Bitki &amp; Çay</button>
+          <button type="button" data-cat="hepsi" class="filter-btn rounded-full bg-[#1F1916] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-sm">Tümü</button>
+          <button type="button" data-cat="kahve" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Nitelikli Kahve</button>
+          <button type="button" data-cat="cay" class="filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400">Bitki &amp; Çay</button>
         </div>
       </div>
 
@@ -390,7 +383,7 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <span id="detail-badge" class="rounded-full border px-3 py-0.5 text-xs font-semibold"></span>
-              <button id="detail-close" class="rounded-lg px-2 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+              <button id="detail-close" type="button" class="rounded-lg px-2 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
             </div>
             <h3 id="detail-title" class="mt-3 text-2xl font-bold text-[#1F1916]"></h3>
             <p id="detail-notes" class="mt-1 text-xs font-semibold text-[#8C4A27]"></p>
@@ -417,7 +410,7 @@
               <span id="detail-weight" class="tabular-nums text-xs text-stone-500"></span>
               <div id="detail-price" class="tabular-nums text-lg font-bold text-[#1F1916]"></div>
             </div>
-            <button id="detail-add-btn" class="rounded-full bg-[#8C4A27] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#70391C]">
+            <button id="detail-add-btn" type="button" class="rounded-full bg-[#8C4A27] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#70391C]">
               Sepete Ekle
             </button>
           </div>
@@ -431,7 +424,7 @@
     <div class="ml-auto flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-[#FAF7F2] p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-stone-200 pb-4">
         <h3 class="text-2xl font-bold text-[#1F1916]">Sepetiniz</h3>
-        <button id="cart-close" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+        <button id="cart-close" type="button" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
       </div>
       <div id="cart-items" class="mt-4 flex-1 space-y-3 overflow-y-auto text-sm"></div>
       <div class="border-t border-stone-200 pt-4">
@@ -439,7 +432,7 @@
           <span class="text-stone-600">Ara Toplam</span>
           <span id="cart-total" class="tabular-nums text-lg font-bold text-[#8C4A27]">0 TL</span>
         </div>
-        <button id="checkout-btn" class="mt-4 w-full rounded-xl bg-[#1F1916] py-3 text-sm font-semibold text-white transition hover:bg-stone-800">
+        <button id="checkout-btn" type="button" class="mt-4 w-full rounded-xl bg-[#1F1916] py-3 text-sm font-semibold text-white transition hover:bg-stone-800">
           Satın Alma Ekranına Geç
         </button>
       </div>
@@ -459,7 +452,7 @@
           <h3 class="mt-2 text-2xl font-bold text-[#1F1916]">Satın Alma Önizleme Ekranı</h3>
           <p class="mt-0.5 text-xs text-stone-500">Ödeme yöntemi, kart bilgileri ve teslimat adresi rastgele oluşturulur; manuel yazım kapalıdır.</p>
         </div>
-        <button id="checkout-close" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
+        <button id="checkout-close" type="button" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-500 hover:bg-stone-200/70 hover:text-[#1F1916]">Kapat ✕</button>
       </div>
 
       <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-3">
@@ -586,7 +579,7 @@
   <footer class="border-t border-stone-200 bg-white py-10 text-xs text-stone-500">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
       <div class="flex items-center gap-3">
-        <img src="/logo.jpeg" alt="KARA & KÖK" class="h-10 w-10 rounded-full border border-stone-200 object-cover" />
+        <img src="./logo.jpeg" alt="KARA &amp; KÖK" class="h-10 w-10 rounded-full border border-stone-200 object-cover" />
         <div>
           <div class="font-bold tracking-wider text-[#1F1916]">KARA &amp; KÖK</div>
           <p class="text-stone-500">Butik Kahve &amp; Botanik Harman Atölyesi</p>
@@ -607,6 +600,595 @@
     </div>
   </footer>
 
-  <script src="/app.js"></script>
+  <!-- En Köşe Demo Admin Paneli Bağlantısı -->
+  <a href="./admin.html"
+    title="Demo Admin Paneline Git"
+    class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#8C4A27]/30 bg-[#1F1916] px-4 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#8C4A27]">
+    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+    <span>Demo Admin Paneline Git</span>
+    <span aria-hidden="true">→</span>
+  </a>
+
+  <script>
+    const allProducts = [
+      {
+        id: 1,
+        name: 'Kara Kavrum Espresso',
+        category: 'kahve',
+        notes: 'Bitter cikolata, kavrulmus findik, yogun govde',
+        weight: '250g',
+        price: 340,
+        image_url: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80',
+        origin: 'Brezilya & Kolombiya Seçkisi • 1450m',
+        brew_method: 'Espresso / Moka Pot • 92°C',
+        body_level: 'Dolgun Gövde • Düşük Asidite',
+        description: 'Sütlü ve sade espresso çekimlerinde kalıcı krema ve bitter kakao bitişi sunan imza harman.'
+      },
+      {
+        id: 2,
+        name: 'Kok Topragi Filtre',
+        category: 'kahve',
+        notes: 'Karamel, kırmızı meyve, dengeli asidite',
+        weight: '250g',
+        price: 360,
+        image_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        origin: 'Etiyopya Yıkanmış Lot • 1850m',
+        brew_method: 'V60 / Chemex • 93°C (2:45 dk)',
+        body_level: 'İpeksi Gövde • Parlak Asidite',
+        description: 'Şekerlenme dengesi yüksek, soğudukça kırmızı meyve ve karamel katmanları belirginleşen filtre kahve.'
+      },
+      {
+        id: 3,
+        name: 'Dag Kekigi & Ihlamur',
+        category: 'cay',
+        notes: 'Ciceksi, ferahlatıcı, yumusak icim',
+        weight: '100g',
+        price: 220,
+        image_url: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=900&q=80',
+        origin: 'Yüksek Yayla Hasadı',
+        brew_method: '90°C Su • 5-6 dk Demleme',
+        body_level: 'Hafif & Aromatik • Kafeinsiz',
+        description: 'Gümüşlü ıhlamur çiçekleri ve yabani kekik yapraklarının doğal dengesiyle hazırlanan gün boyu içimli harman.'
+      },
+      {
+        id: 4,
+        name: 'Isli Tarçin Harman',
+        category: 'cay',
+        notes: 'Baharatli, sıcak bitis, aksam harmanı',
+        weight: '100g',
+        price: 240,
+        image_url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
+        origin: 'Botanik Kök & Kabuk Seçkisi',
+        brew_method: '95°C Su • 6-7 dk Demleme',
+        body_level: 'Yoğun Aroma • Kafeinsiz',
+        description: 'Kabuk tarçın, kurutulmuş portakal kabuğu ve hafif karanfil dokunuşuyla serin akşamlar için hazırlanan özel karışım.'
+      }
+    ];
+
+    const BREW_RECIPES = {
+      v60: {
+        title: 'V60 Filtre Reçetesi',
+        grind: 'Öğütüm: Orta-İnce (Deniz Tuzu Kıvamı)',
+        ratio: 16.6,
+        temp: '93°C',
+        time: '02:45 dk',
+        tip: 'İlk 45 ml su ile 30 saniye ön demleme (blooming) yapıp kalan suyu dairesel hareketlerle ekleyin.'
+      },
+      espresso: {
+        title: 'Espresso Reçetesi (1:2 Oran)',
+        grind: 'Öğütüm: İnce (Pudra Şekerinden Biraz Kalın)',
+        ratio: 2.0,
+        temp: '92°C',
+        time: '27-30 sn',
+        tip: '9 bar basınçta yoğun, kaplan desenli krema ve dengeli gövde için akışı 28 saniye civarında hedefleyin.'
+      },
+      french: {
+        title: 'French Press Reçetesi',
+        grind: 'Öğütüm: Kalın (Kaya Tuzu Kıvamı)',
+        ratio: 15.0,
+        temp: '94°C',
+        time: '04:00 dk',
+        tip: '4. dakikada pistonu yavaşça bastırın ve tortunun fincana geçmemesi için kahveyi bekletmeden servis edin.'
+      },
+      botanik: {
+        title: 'Bitki & Kök Çayı Reçetesi',
+        grind: 'Form: Bütün Yaprak, Çiçek veya Kök Parçası',
+        ratio: 40.0,
+        temp: '90°C - 95°C',
+        time: '05:30 dk',
+        tip: 'Uçucu aromaların kaçmaması için demleme kabının kapağını kapalı tutun; kök/baharat harmanlarında süreyi 6-7 dakikaya çıkarın.'
+      }
+    };
+
+    const MOCK_HOLDERS = [
+      'Demir Yılmaz',
+      'Defne Kaya',
+      'Kaan Arslan',
+      'Zeynep Aydın',
+      'Emre Koç'
+    ];
+
+    const MOCK_CITIES = [
+      { city: 'İzmir', tag: 'Ege Bölgesi • Örnek Adres', line: 'Alsancak Mah. Kordon Boyu Cad. No: 42 Daire: 7' },
+      { city: 'Ankara', tag: 'İç Anadolu • Örnek Adres', line: 'Kavaklıdere Mah. Tunalı Hilmi Cad. No: 18 Kat: 3' },
+      { city: 'Antalya', tag: 'Akdeniz • Örnek Adres', line: 'Lara Mah. Çağlayan Sok. No: 11 Daire: 5' },
+      { city: 'Bursa', tag: 'Marmara • Örnek Adres', line: 'Nilüfer Mah. Fatih Sultan Mehmet Bulv. No: 29' }
+    ];
+
+    const productGrid = document.getElementById('product-grid');
+    const statProducts = document.getElementById('stat-products');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    const cartModal = document.getElementById('cart-modal');
+    const cartToggle = document.getElementById('cart-toggle');
+    const cartClose = document.getElementById('cart-close');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const cartCountEl = document.getElementById('cart-count');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    const detailModal = document.getElementById('detail-modal');
+    const detailClose = document.getElementById('detail-close');
+    const detailImg = document.getElementById('detail-img');
+    const detailBadge = document.getElementById('detail-badge');
+    const detailTitle = document.getElementById('detail-title');
+    const detailNotes = document.getElementById('detail-notes');
+    const detailDesc = document.getElementById('detail-desc');
+    const detailOrigin = document.getElementById('detail-origin');
+    const detailBrew = document.getElementById('detail-brew');
+    const detailBody = document.getElementById('detail-body');
+    const detailWeight = document.getElementById('detail-weight');
+    const detailPrice = document.getElementById('detail-price');
+    const detailAddBtn = document.getElementById('detail-add-btn');
+
+    const checkoutModal = document.getElementById('checkout-modal');
+    const checkoutClose = document.getElementById('checkout-close');
+    const rerollBtn = document.getElementById('reroll-btn');
+    const confirmDemoOrderBtn = document.getElementById('confirm-demo-order');
+    const checkoutTotalEl = document.getElementById('checkout-total');
+    const checkoutStatusEl = document.getElementById('checkout-status');
+    const randomMethodLabel = document.getElementById('random-method-label');
+
+    const methodCardBox = document.getElementById('method-card-box');
+    const methodCodBox = document.getElementById('method-cod-box');
+    const badgeCardMethod = document.getElementById('badge-card-method');
+    const badgeCodMethod = document.getElementById('badge-cod-method');
+
+    const mockCardBrand = document.getElementById('mock-card-brand');
+    const mockCardHolder = document.getElementById('mock-card-holder');
+    const mockCardNumber = document.getElementById('mock-card-number');
+    const mockCardExpiry = document.getElementById('mock-card-expiry');
+    const mockCardCvv = document.getElementById('mock-card-cvv');
+
+    const mockAddressTag = document.getElementById('mock-address-tag');
+    const mockRecipient = document.getElementById('mock-recipient');
+    const mockCity = document.getElementById('mock-city');
+    const mockAddressLine = document.getElementById('mock-address-line');
+
+    const receiptCard = document.getElementById('receipt-card');
+    const receiptCode = document.getElementById('receipt-code');
+    const receiptText = document.getElementById('receipt-text');
+    const copyReceiptBtn = document.getElementById('copy-receipt-btn');
+
+    const brewTabs = document.querySelectorAll('.brew-tab');
+    const doseInput = document.getElementById('dose-input');
+    const brewTitle = document.getElementById('brew-title');
+    const brewGrind = document.getElementById('brew-grind');
+    const brewWater = document.getElementById('brew-water');
+    const brewTemp = document.getElementById('brew-temp');
+    const brewTime = document.getElementById('brew-time');
+    const brewTip = document.getElementById('brew-tip');
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    let activeCategory = 'hepsi';
+    let activeBrewMethod = 'v60';
+    let activeDetailProduct = null;
+    let cart = JSON.parse(localStorage.getItem('karakok_cart') || '[]');
+    let currentMockOrder = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function saveCart() {
+      localStorage.setItem('karakok_cart', JSON.stringify(cart));
+      renderCart();
+      if (!checkoutModal.classList.contains('hidden')) {
+        checkoutTotalEl.textContent = `${getCartTotal()} TL`;
+      }
+    }
+
+    window.addToCart = function (productId) {
+      const prod = allProducts.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, weight: prod.weight, qty: 1 });
+      }
+      saveCart();
+    };
+
+    window.updateQty = function (productId, delta) {
+      const item = cart.find((c) => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((c) => c.id !== productId);
+      }
+      saveCart();
+    };
+
+    window.openProductDetail = function (productId) {
+      const prod = allProducts.find((p) => p.id === productId);
+      if (!prod) return;
+      activeDetailProduct = prod;
+
+      const isCoffee = prod.category === 'kahve';
+      detailImg.src = prod.image_url || './logo.jpeg';
+      detailImg.alt = prod.name;
+      detailBadge.textContent = isCoffee ? 'Nitelikli Kahve' : 'Bitki & Çay';
+      detailBadge.className = isCoffee
+        ? 'rounded-full border border-amber-200 bg-amber-50 px-3 py-0.5 text-xs font-semibold text-[#8C4A27]'
+        : 'rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-800';
+
+      detailTitle.textContent = prod.name;
+      detailNotes.textContent = prod.notes;
+      detailDesc.textContent = prod.description || 'Özenle seçilmiş küçük parti üretim.';
+      detailOrigin.textContent = prod.origin || 'Özel Seçki';
+      detailBrew.textContent = prod.brew_method || 'Standart Demleme';
+      detailBody.textContent = prod.body_level || 'Dengeli Profil';
+      detailWeight.textContent = `Paket: ${prod.weight}`;
+      detailPrice.textContent = `${prod.price} TL`;
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    };
+
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      activeDetailProduct = null;
+    }
+
+    detailClose.addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+    detailAddBtn.addEventListener('click', () => {
+      if (!activeDetailProduct) return;
+      window.addToCart(activeDetailProduct.id);
+      closeDetailModal();
+      cartModal.classList.remove('hidden');
+    });
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = getCartTotal();
+      cartCountEl.textContent = totalCount;
+      cartTotalEl.textContent = `${totalPrice} TL`;
+
+      if (!cart.length) {
+        cartItemsEl.innerHTML = '<p class="py-12 text-center text-xs text-stone-400">Sepetiniz şu an boş.</p>';
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item) => `
+        <div class="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-3.5 shadow-2xs">
+          <div>
+            <div class="font-semibold text-[#1F1916]">${escapeHtml(item.name)}</div>
+            <div class="tabular-nums text-xs text-stone-500">${escapeHtml(item.weight)} • ${item.price} TL</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="updateQty(${item.id}, -1)" class="h-7 w-7 rounded-lg border border-stone-300 bg-[#FAF7F2] text-xs font-bold hover:bg-stone-200/60">−</button>
+            <span class="tabular-nums w-5 text-center text-xs font-bold">${item.qty}</span>
+            <button type="button" onclick="updateQty(${item.id}, 1)" class="h-7 w-7 rounded-lg border border-stone-300 bg-[#FAF7F2] text-xs font-bold hover:bg-stone-200/60">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function generateRandomCheckoutData() {
+      const isCard = Math.random() < 0.5;
+      const methodName = isCard ? 'Kart ile Ödeme' : 'Kapıda Ödeme';
+
+      randomMethodLabel.textContent = methodName;
+
+      if (isCard) {
+        methodCardBox.className = 'pointer-events-none select-none rounded-2xl border-2 border-[#8C4A27] bg-amber-50/50 p-4 shadow-2xs transition';
+        badgeCardMethod.textContent = 'RASTGELE SEÇİLDİ';
+        badgeCardMethod.className = 'rounded-full bg-[#8C4A27] px-2.5 py-0.5 text-[10px] font-bold text-white';
+
+        methodCodBox.className = 'pointer-events-none select-none rounded-2xl border border-stone-200 bg-white/70 p-4 opacity-60 transition';
+        badgeCodMethod.textContent = 'SEÇİLMEDİ';
+        badgeCodMethod.className = 'rounded-full bg-stone-200 px-2.5 py-0.5 text-[10px] font-bold text-stone-600';
+      } else {
+        methodCodBox.className = 'pointer-events-none select-none rounded-2xl border-2 border-[#8C4A27] bg-amber-50/50 p-4 shadow-2xs transition';
+        badgeCodMethod.textContent = 'RASTGELE SEÇİLDİ';
+        badgeCodMethod.className = 'rounded-full bg-[#8C4A27] px-2.5 py-0.5 text-[10px] font-bold text-white';
+
+        methodCardBox.className = 'pointer-events-none select-none rounded-2xl border border-stone-200 bg-white/70 p-4 opacity-60 transition';
+        badgeCardMethod.textContent = 'SEÇİLMEDİ';
+        badgeCardMethod.className = 'rounded-full bg-stone-200 px-2.5 py-0.5 text-[10px] font-bold text-stone-600';
+      }
+
+      const holder = pickRandom(MOCK_HOLDERS);
+      const brand = Math.random() < 0.5 ? 'VISA DEMO' : 'MASTERCARD DEMO';
+      const first4 = brand.startsWith('VISA') ? `4${randInt(100, 999)}` : `5${randInt(100, 599)}`;
+      const last4 = String(randInt(1000, 9999));
+      const month = String(randInt(1, 12)).padStart(2, '0');
+      const year = String(randInt(27, 31));
+      const cvv = String(randInt(100, 999));
+
+      mockCardBrand.textContent = brand;
+      mockCardHolder.value = `${holder} (ÖRNEK KART)`;
+      mockCardNumber.value = `${first4} •••• •••• ${last4}`;
+      mockCardExpiry.value = `${month}/${year}`;
+      mockCardCvv.value = cvv;
+
+      const addr = pickRandom(MOCK_CITIES);
+      mockAddressTag.textContent = addr.tag;
+      mockRecipient.value = holder;
+      mockCity.value = `${addr.city} / Türkiye`;
+      mockAddressLine.value = addr.line;
+
+      currentMockOrder = {
+        methodName,
+        holder,
+        brand,
+        maskedCard: `${first4} •••• •••• ${last4}`,
+        expiry: `${month}/${year}`,
+        city: `${addr.city} / Türkiye`,
+        addressLine: addr.line
+      };
+
+      checkoutTotalEl.textContent = `${getCartTotal()} TL`;
+      checkoutStatusEl.classList.add('hidden');
+      checkoutStatusEl.textContent = '';
+      receiptCard.classList.add('hidden');
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) {
+        checkoutStatusEl.textContent = 'Önizleme oluşturmak için sepete en az bir ürün ekleyin.';
+        checkoutStatusEl.className = 'mt-3 block text-center text-xs font-semibold text-[#8C4A27]';
+      }
+      generateRandomCheckoutData();
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      cartModal.classList.add('hidden');
+      openCheckoutModal();
+    });
+    checkoutClose.addEventListener('click', closeCheckoutModal);
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) closeCheckoutModal();
+    });
+    rerollBtn.addEventListener('click', generateRandomCheckoutData);
+
+    confirmDemoOrderBtn.addEventListener('click', () => {
+      const total = getCartTotal();
+      if (!currentMockOrder) generateRandomCheckoutData();
+
+      const code = `KK-DEMO-${randInt(100000, 999999)}`;
+      const itemsSummary = cart.length
+        ? cart.map((i) => `- ${i.name} (${i.weight}) x${i.qty} = ${i.price * i.qty} TL`).join('\n')
+        : '- (Sepet boş — örnek tutar önizlemesi)';
+
+      const summary = [
+        `Sipariş Kodu : ${code}`,
+        `Ödeme Yöntemi: ${currentMockOrder.methodName}`,
+        `Alıcı        : ${currentMockOrder.holder}`,
+        `Teslimat     : ${currentMockOrder.city} — ${currentMockOrder.addressLine}`,
+        `Kart Özeti   : ${currentMockOrder.brand} | ${currentMockOrder.maskedCard} | SKT ${currentMockOrder.expiry}`,
+        `Ürünler      :\n${itemsSummary}`,
+        `Toplam       : ${total} TL`
+      ].join('\n');
+
+      receiptCode.textContent = code;
+      receiptText.textContent = summary;
+      receiptCard.classList.remove('hidden');
+
+      checkoutStatusEl.textContent = `Demo sipariş özeti oluşturuldu (${code}). Gerçek ödeme veya veritabanı kaydı yapılmaz.`;
+      checkoutStatusEl.className = 'mt-3 block text-center text-xs font-semibold text-emerald-700';
+    });
+
+    copyReceiptBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(receiptText.textContent || '');
+        copyReceiptBtn.textContent = 'Kopyalandı ✓';
+        setTimeout(() => {
+          copyReceiptBtn.textContent = 'Özeti Kopyala';
+        }, 1800);
+      } catch (_) {}
+    });
+
+    function renderProducts() {
+      statProducts.textContent = allProducts.length;
+      const list = activeCategory === 'hepsi'
+        ? allProducts
+        : allProducts.filter((p) => p.category === activeCategory);
+
+      if (!list.length) {
+        productGrid.innerHTML = '<p class="col-span-full py-12 text-center text-sm text-stone-500">Bu kategoride henüz ürün bulunmuyor.</p>';
+        return;
+      }
+
+      productGrid.innerHTML = list.map((p) => {
+        const isCoffee = p.category === 'kahve';
+        const badgeClass = isCoffee
+          ? 'bg-white/95 text-[#8C4A27] border-amber-200/80'
+          : 'bg-white/95 text-emerald-800 border-emerald-200/80';
+        const imgSrc = p.image_url && p.image_url.trim() ? escapeHtml(p.image_url.trim()) : './logo.jpeg';
+
+        return `
+          <article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+            <div>
+              <div class="relative h-52 w-full overflow-hidden bg-stone-100">
+                <img
+                  src="${imgSrc}"
+                  alt="${escapeHtml(p.name)}"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-3 left-3 rounded-full border px-3 py-1 text-[11px] font-semibold shadow-2xs backdrop-blur-xs ${badgeClass}">
+                  ${isCoffee ? 'Nitelikli Kahve' : 'Bitki & Çay'}
+                </span>
+                <span class="tabular-nums absolute right-3 bottom-3 rounded-full bg-[#1F1916]/85 px-3 py-1 text-xs font-bold text-[#FAF7F2] backdrop-blur-xs">
+                  ${p.price} TL
+                </span>
+              </div>
+
+              <div class="p-6 pb-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-xl font-bold text-[#1F1916]">${escapeHtml(p.name)}</h3>
+                  <span class="tabular-nums shrink-0 rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-600">${escapeHtml(p.weight)}</span>
+                </div>
+                <p class="mt-2 text-xs font-semibold leading-relaxed text-[#8C4A27]">${escapeHtml(p.notes)}</p>
+                <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-stone-600">${escapeHtml(p.description || '')}</p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-4">
+              <div class="space-y-1.5 border-t border-stone-100 pt-3.5 text-xs text-stone-500">
+                <div class="flex justify-between gap-2">
+                  <span class="font-medium text-stone-400">Köken:</span>
+                  <span class="truncate font-medium text-stone-700">${escapeHtml(p.origin || 'Özel Seçki')}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="font-medium text-stone-400">Demleme:</span>
+                  <span class="truncate font-medium text-stone-700">${escapeHtml(p.brew_method || 'Standart')}</span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center gap-2">
+                <button type="button" onclick="openProductDetail(${p.id})"
+                  class="flex-1 rounded-xl border border-stone-300 bg-[#FAF7F2] py-2.5 text-xs font-semibold text-[#1F1916] transition hover:border-stone-400 hover:bg-stone-100">
+                  Ayrıntılar
+                </button>
+                <button type="button" onclick="addToCart(${p.id})"
+                  class="flex-1 rounded-xl bg-[#1F1916] py-2.5 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#8C4A27]">
+                  Sepete Ekle
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateBrewCalculator() {
+      const recipe = BREW_RECIPES[activeBrewMethod] || BREW_RECIPES.v60;
+      const grams = Math.max(2, Math.min(100, Number(doseInput.value) || 15));
+      const waterMl = Math.round(grams * recipe.ratio);
+
+      brewTitle.textContent = recipe.title;
+      brewGrind.textContent = recipe.grind;
+      brewWater.textContent = `${waterMl} ml`;
+      brewTemp.textContent = recipe.temp;
+      brewTime.textContent = recipe.time;
+      brewTip.textContent = recipe.tip;
+    }
+
+    brewTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeBrewMethod = tab.dataset.method;
+        brewTabs.forEach((t) => {
+          const isSelected = t.dataset.method === activeBrewMethod;
+          t.className = isSelected
+            ? 'brew-tab rounded-full bg-[#8C4A27] px-4 py-2 text-xs font-semibold text-white'
+            : 'brew-tab rounded-full border border-stone-300 bg-[#FAF7F2] px-4 py-2 text-xs font-semibold text-stone-700';
+        });
+        updateBrewCalculator();
+      });
+    });
+    doseInput.addEventListener('input', updateBrewCalculator);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        filterButtons.forEach((b) => {
+          const active = b.dataset.cat === activeCategory;
+          b.className = active
+            ? 'filter-btn rounded-full bg-[#1F1916] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] shadow-sm'
+            : 'filter-btn rounded-full border border-stone-300 bg-white px-5 py-2.5 text-xs font-medium text-stone-700 transition hover:border-stone-400';
+        });
+        renderProducts();
+      });
+    });
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(inquiryForm).entries());
+      formFeedback.textContent = `"${payload.business_name}" için talep formu gönderimi statik sunumda pasiftir.`;
+      formFeedback.className = 'block text-center text-xs font-semibold text-[#8C4A27]';
+    });
+
+    cartToggle.addEventListener('click', () => cartModal.classList.remove('hidden'));
+    cartClose.addEventListener('click', () => cartModal.classList.add('hidden'));
+    cartModal.addEventListener('click', (e) => {
+      if (e.target === cartModal) cartModal.classList.add('hidden');
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal-section').forEach((sec) => revealObserver.observe(sec));
+
+    function updateActiveNav() {
+      let currentId = '';
+      sections.forEach((sec) => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 180) currentId = sec.id;
+      });
+      navLinks.forEach((link) => {
+        const isMatch = link.dataset.navLink === currentId;
+        link.classList.toggle('text-[#8C4A27]', isMatch);
+        link.classList.toggle('font-semibold', isMatch);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    renderCart();
+    renderProducts();
+    updateBrewCalculator();
+    updateActiveNav();
+  </script>
 </body>
 </html>
+```[cite: 5, 14]
